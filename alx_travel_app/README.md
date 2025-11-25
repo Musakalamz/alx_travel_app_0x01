@@ -72,6 +72,15 @@ python manage.py runserver
 - ReDoc: http://localhost:8000/redoc/
 - Admin Interface: http://localhost:8000/admin/
 
+## API Endpoints
+
+- Listings: `GET/POST` `http://localhost:8000/api/listings/`
+- Listing detail: `GET/PUT/PATCH/DELETE` `http://localhost:8000/api/listings/{id}/`
+- Bookings: `GET/POST` `http://localhost:8000/api/bookings/`
+- Booking detail: `GET/PUT/PATCH/DELETE` `http://localhost:8000/api/bookings/{id}/`
+
+Request bodies follow the serializers in `listings/serializers.py`.
+
 ## Project Structure
 
 Musakalamz

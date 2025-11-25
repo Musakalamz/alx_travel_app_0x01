@@ -1,6 +1,9 @@
 from django.shortcuts import render
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
+from rest_framework.viewsets import ModelViewSet
+from .models import Listing, Booking
+from .serializers import ListingSerializer, BookingSerializer
 from drf_yasg.utils import swagger_auto_schema
 
 @swagger_auto_schema(
@@ -14,3 +17,11 @@ def welcome_view(request):
         "message": "Welcome to ALX Travel App API",
         "status": "success"
     })
+
+class ListingViewSet(ModelViewSet):
+    queryset = Listing.objects.all()
+    serializer_class = ListingSerializer
+
+class BookingViewSet(ModelViewSet):
+    queryset = Booking.objects.select_related("listing").all()
+    serializer_class = BookingSerializer
